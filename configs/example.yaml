@@ -1,0 +1,31 @@
+experiment_name: fma_hybrid_example
+seed: 42
+
+data:
+  dataset: fma_dummy
+  train_split: train
+  val_split: val
+  test_split: test
+  batch_size: 8
+  num_workers: 2
+
+model:
+  proj_dim: 512
+  num_layers: 2
+  num_heads: 8
+  num_modalities: 3
+  context_dim: 16
+  num_genres: 50
+  num_moods: 16
+  wav2vec_model: facebook/wav2vec2-base-960h
+  text_model: sentence-transformers/all-mpnet-base-v2
+
+train:
+  epochs: 3
+  lr: 1e-4
+  weight_decay: 1e-4
+  temperature: 0.07
+  device: cuda
+
+eval:
+  ks: [5, 10, 20]
